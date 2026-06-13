@@ -10,6 +10,7 @@ import { initAccountFeature } from "../features/account";
 import { initMemeFeature, handleSaveMemeMessage } from "../features/meme";
 import { initPMInjection } from "../features/meme/pm-gallery-ui";
 import { initHistoryFeature } from "../features/history";
+import { initTopicSearchFeature } from "../features/topic-search";
 
 const LOG = "[CC98 Live Better v1.0.0-beta.1]";
 
@@ -33,6 +34,7 @@ export default defineContentScript({
     if (featureSettings.memeGallery) initMemeFeature();
     if (featureSettings.pmEmojiPanel) initPMInjection();
     if (featureSettings.historySearch) initHistoryFeature();
+    initTopicSearchFeature();
 
     browser.runtime.onMessage.addListener(async (msg) => {
       if (msg.type === "save-meme" && typeof msg.url === "string") {
